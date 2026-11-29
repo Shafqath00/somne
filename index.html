@@ -16,6 +16,54 @@
   <!-- Preload hero images for faster LCP -->
   <link rel="preload" as="image" href="/Somnehero2.png" media="(min-width: 640px)" fetchpriority="high">
   <link rel="preload" as="image" href="/Somneheromobile2.png" media="(max-width: 639px)" fetchpriority="high">
+  <!-- Consent Mode v2 defaults: must run before GTM. Everything optional is denied
+       until the visitor chooses in the cookie banner (src/components/CookieConsent.tsx). -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    gtag('set', 'ads_data_redaction', true);
+    (function () {
+      try {
+        var c = JSON.parse(localStorage.getItem('somne_consent') || 'null');
+        if (c && c.v === 1) {
+          var m = c.marketing ? 'granted' : 'denied';
+          gtag('consent', 'update', {
+            ad_storage: m, ad_user_data: m, ad_personalization: m,
+            analytics_storage: c.analytics ? 'granted' : 'denied'
+          });
+          dataLayer.push({ event: 'consent_update', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });
+        }
+      } catch (e) { }
+    })();
+  </script>
+  <!-- Meta Pixel base loader with consent gate. GTM's Meta tag reuses this fbq and runs init/events;
+       nothing is sent to Meta (browser or CAPI Gateway) until consent is granted. -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    (function () {
+      var granted = false;
+      try { var c = JSON.parse(localStorage.getItem('somne_consent') || 'null'); granted = !!(c && c.v === 1 && c.marketing); } catch (e) { }
+      fbq('consent', granted ? 'grant' : 'revoke');
+    })();
+  </script>
   <!-- Google Tag Manager -->
   <script>(function (w, d, s, l, i) {
       w[l] = w[l] || []; w[l].push({
