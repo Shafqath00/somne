@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Mail, Phone, ArrowUpRight, Truck, ShieldCheck, Factory } from 'lucide-react';
 import { scenes } from '@/data/revamp';
+import { openCookieSettings } from '@/components/CookieConsent';
 
 const footerLinks = {
   shop: [
@@ -121,7 +122,10 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-white/50 sm:px-6 md:flex-row lg:px-10">
           <p>© {new Date().getFullYear()} Somne. All rights reserved. Handmade in the United Kingdom.</p>
-          <Link to="/privacy" className="transition-colors hover:text-white">Privacy Policy</Link>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy" className="transition-colors hover:text-white">Privacy Policy</Link>
+            <button type="button" onClick={openCookieSettings} className="transition-colors hover:text-white">Cookie settings</button>
+          </div>
         </div>
       </div>
     </footer>
